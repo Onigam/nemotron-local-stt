@@ -44,6 +44,13 @@ Autre quantification (qualité ↑ / taille ↑) :
 GGUF_QUANT=f16 ./install.sh        # f16 | q8_0 | q6_k | q5_k | q4_k
 ```
 
+> ℹ️ **D'où vient le modèle ?** Le fichier `nemotron-3.5-asr-streaming-0.6b-*.gguf` est
+> le modèle officiel **[`nvidia/nemotron-3.5-asr-streaming-0.6b`](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b)**,
+> simplement **converti au format GGUF** (et validé WER 0 vs NeMo) par l'équipe LocalAI.
+> Il est hébergé dans leur dépôt-collection [`mudler/parakeet-cpp-gguf`](https://huggingface.co/mudler/parakeet-cpp-gguf),
+> qui regroupe tous les modèles parakeet/nemotron en GGUF. C'est donc bien le modèle
+> NVIDIA, prêt à l'emploi pour le runtime `parakeet.cpp`.
+
 <details>
 <summary>Installation manuelle (équivalent du script)</summary>
 
