@@ -1,0 +1,14 @@
+# Config LocalAI pour Nemotron 3.5 ASR via le backend parakeet-cpp.
+# Place ce fichier dans le dossier models/ utilisé par LocalAI
+# (ou lance: local-ai --models-path /Users/magino/Dev/nemotron-asr/models)
+name: nemotron-streaming
+backend: parakeet-cpp
+known_usecases:
+  - transcript
+parameters:
+  # Fichier GGUF (sous parameters.model — c'est le champ lu par LocalAI)
+  model: nemotron-3.5-asr-streaming-0.6b-q5_k.gguf
+  language: auto        # "auto" = détection, ou "fr", "en", "es", ...
+# Force le CPU si besoin (par défaut Metal est auto-sélectionné sur Mac):
+# env:
+#   - PARAKEET_DEVICE=cpu

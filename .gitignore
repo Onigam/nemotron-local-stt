@@ -1,0 +1,19 @@
+# Artefacts téléchargés par install.sh (gros, reproductibles)
+tools/
+models/*.gguf
+
+# Sorties de transcription
+sessions/
+*.txt
+*.srt
+
+# Médias de test
+*.wav
+*.mp3
+*.m4a
+*.aiff
+
+# Divers
+__pycache__/
+.venv*/
+.DS_Store
