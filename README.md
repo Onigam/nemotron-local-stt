@@ -101,11 +101,33 @@ python3 transcribe.py podcast.wav     # variante (auto-détection)
 Le `.srt` généré (avec timeline `HH:MM:SS,mmm`) est directement utilisable comme
 sous-titres dans un lecteur vidéo.
 
-### Exemple de sortie
+### Démo
 
-```
+Session micro (`python3 stream.py mic fr`) :
+
+```text
+[mic] écoute sur micro :1  (VAD: découpe sur silences, langue=fr)
+[mic] bruit≈18. Parle ! (Ctrl-C pour arrêter)
+────────────────────────────────────────────────────────────────
 [00:00:00,320 → 00:00:04,320]  Bonjour à tous, aujourd'hui nous allons tester la transcription.
 [00:00:04,560 → 00:00:07,120]  Le modèle découpe le texte en plusieurs segments.
+[00:00:07,440 → 00:00:10,000]  Chaque segment possède un horodatage de début et de fin.
+^C
+[mic] arrêt…
+[ok] texte -> sessions/mic-20260617-153618.txt
+[ok] srt   -> sessions/mic-20260617-153618.srt
+```
+
+Le `.srt` correspondant (prêt pour un lecteur vidéo) :
+
+```srt
+1
+00:00:00,320 --> 00:00:04,320
+Bonjour à tous, aujourd'hui nous allons tester la transcription.
+
+2
+00:00:04,560 --> 00:00:07,120
+Le modèle découpe le texte en plusieurs segments.
 ```
 
 ---
@@ -128,6 +150,28 @@ Exemples :
 SILENCE_MS=500 python3 stream.py mic fr     # coupe plus vite
 VAD_FACTOR=2.5 python3 stream.py mic fr     # plus sensible
 ```
+
+---
+
+## Langues supportées
+
+Le modèle couvre **40 langues-locales** dans un seul fichier. Passe le code à `stream.py`
+(2 lettres comme `fr`, locale complète comme `fr-FR`, ou `auto` pour la détection) :
+
+```bash
+python3 stream.py mic en        # anglais
+python3 stream.py reunion.mp3 de # allemand
+python3 stream.py mic            # auto-détection
+```
+
+| Niveau | Détail | Langues (locales) |
+|---|---|---|
+| ✅ **Prêtes à l'emploi** | transcription directe, haute qualité | anglais (`en-US`,`en-GB`), espagnol (`es-US`,`es-ES`), **français (`fr-FR`,`fr-CA`)**, italien (`it-IT`), portugais (`pt-BR`,`pt-PT`), néerlandais (`nl-NL`), allemand (`de-DE`), turc (`tr-TR`), russe (`ru-RU`), arabe (`ar-AR`), hindi (`hi-IN`), japonais (`ja-JP`), coréen (`ko-KR`), vietnamien (`vi-VN`), ukrainien (`uk-UA`) |
+| 🟡 **Large couverture** | utilisable, qualité variable | polonais (`pl-PL`), suédois (`sv-SE`), tchèque (`cs-CZ`), norvégien bokmål (`nb-NO`), danois (`da-DK`), bulgare (`bg-BG`), finnois (`fi-FI`), croate (`hr-HR`), slovaque (`sk-SK`), mandarin (`zh-CN`), hongrois (`hu-HU`), roumain (`ro-RO`), estonien (`et-EE`) |
+| 🔵 **À adapter** | nécessite un fine-tuning pour la prod | grec (`el-GR`), lituanien (`lt-LT`), letton (`lv-LV`), maltais (`mt-MT`), slovène (`sl-SI`), hébreu (`he-IL`), thaï (`th-TH`), norvégien nynorsk (`nn-NO`) |
+
+> Source : [fiche officielle du modèle](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b).
+> Ponctuation et majuscules sont gérées nativement dans toutes les locales.
 
 ---
 
